@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+{% block content %}
+<h4 class="mb-3">Daily Update (Mobile)</h4>
+<div class="card shadow-sm">
+  <div class="card-body">
+    <form method="post" action="/update">
+      <div class="row g-3">
+        <div class="col-6 col-md-3">
+          <label class="form-label">Date</label>
+          <input class="form-control" type="date" name="date" required>
+        </div>
+        <div class="col-6 col-md-3">
+          <label class="form-label">Shift</label>
+          <select class="form-select" name="shift">
+            <option>Shift-1</option><option>Shift-2</option><option>Shift-3</option>
+          </select>
+        </div>
+        <div class="col-12 col-md-6">
+          <label class="form-label">Process</label>
+          <select class="form-select" name="process_code" required>
+            {% for p in processes %}
+            <option value="{{ p.code }}">{{ p.sequence_no }}. {{ p.name }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="col-12">
+          <label class="form-label">Work Order</label>
+          <select class="form-select" name="wo_id" required>
+            {% for wo in wos %}
+            <option value="{{ wo.id }}">{{ wo.wo_no }} • {{ wo.product.product_name }} • Qty {{ wo.qty }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="col-6 col-md-3">
+          <label class="form-label">Planned Qty</label>
+          <input class="form-control" type="number" name="planned_qty" value="0" min="0">
+        </div>
+        <div class="col-6 col-md-3">
+          <label class="form-label">Actual Qty</label>
+          <input class="form-control" type="number" name="actual_qty" value="0" min="0" required>
+        </div>
+        <div class="col-6 col-md-3">
+          <label class="form-label">Scrap Qty</label>
+          <input class="form-control" type="number" name="scrap_qty" value="0" min="0">
+        </div>
+        <div class="col-6 col-md-3">
+          <label class="form-label">Rework Qty</label>
+          <input class="form-control" type="number" name="rework_qty" value="0" min="0">
+        </div>
+        <div class="col-6 col-md-3">
+          <label class="form-label">Downtime (Min)</label>
+          <input class="form-control" type="number" name="downtime_min" value="0" min="0">
+        </div>
+        <div class="col-12 col-md-9">
+          <label class="form-label">Downtime Reason</label>
+          <select class="form-select" name="downtime_reason">
+            <option value="">-</option>
+            <option>Machine breakdown</option>
+            <option>Power failure</option>
+            <option>Material shortage</option>
+            <option>Manpower shortage</option>
+            <option>Tooling/fixture issue</option>
+            <option>Waiting for QC</option>
+            <option>Setup/changeover</option>
+            <option>Drawing/clarification pending</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="col-12">
+          <label class="form-label">Remarks</label>
+          <textarea class="form-control" name="remarks" rows="2"></textarea>
+        </div>
+      </div>
+      <div class="mt-3">
+        <button class="btn btn-success w-100">Submit</button>
+      </div>
+    </form>
+  </div>
+</div>
+<script>
+  const d = document.querySelector('input[name="date"]');
+  if (d && !d.value) d.value = new Date().toISOString().slice(0,10);
+</script>
+{% endblock %}

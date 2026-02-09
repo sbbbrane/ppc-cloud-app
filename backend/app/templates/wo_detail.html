@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-start flex-wrap gap-2 mb-3">
+  <div>
+    <h4 class="mb-1">{{ wo.wo_no }}</h4>
+    <div class="text-muted">Contract: {{ wo.contract_no }} • Product: {{ product.product_name }} • Qty: {{ wo.qty }} • Status: <b>{{ wo.status }}</b></div>
+  </div>
+  <div class="d-flex gap-2">
+    {% if user.role.name in ["Admin","Planner"] and wo.status == "DRAFT" %}
+    <form method="post" action="/wo/{{ wo.id }}/release">
+      <button class="btn btn-success">Release</button>
+    </form>
+    {% endif %}
+    <a class="btn btn-outline-success" href="/update">Daily Update</a>
+  </div>
+</div>
+
+<div class="card shadow-sm mb-3">
+  <div class="card-body">
+    <h6>Process Load & Schedule</h6>
+    <div class="table-responsive">
+      <table class="table table-sm align-middle">
+        <thead><tr><th>Process</th><th>Planned Min</th><th>Completed Min</th><th>%</th><th>Planned Start</th><th>Planned End</th></tr></thead>
+        <tbody>
+        {% for l in loads %}
+          {% set s = schedule.get(l.process_code) %}
+          <tr>
+            <td>{{ l.process_name }}</td>
+            <td>{{ l.total_minutes_planned }}</td>
+            <td>{{ l.minutes_completed }}</td>
+            <td>{% if l.total_minutes_planned>0 %}{{ ((l.minutes_completed/l.total_minutes_planned)*100)|round(1) }}%{% else %}0%{% endif %}</td>
+            <td>{{ s.planned_start_date if s else "" }}</td>
+            <td>{{ s.planned_end_date if s else "" }}</td>
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<div class="card shadow-sm">
+  <div class="card-body">
+    <h6>Recent Daily Updates</h6>
+    <div class="table-responsive">
+      <table class="table table-sm">
+        <thead><tr><th>Date</th><th>Shift</th><th>Process</th><th>Actual Qty</th><th>Downtime</th><th>Reason</th><th>Remarks</th></tr></thead>
+        <tbody>
+        {% for u in updates %}
+          <tr><td>{{ u.date }}</td><td>{{ u.shift }}</td><td>{{ u.process_code }}</td><td>{{ u.actual_qty }}</td><td>{{ u.downtime_min }}</td><td>{{ u.downtime_reason }}</td><td>{{ u.remarks }}</td></tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}

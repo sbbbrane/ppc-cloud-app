@@ -1,0 +1,23 @@
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: ppc
+      POSTGRES_PASSWORD: ppc
+      POSTGRES_DB: ppc
+    ports:
+      - "5432:5432"
+    volumes:
+      - ppc_pgdata:/var/lib/postgresql/data
+  web:
+    build: ./backend
+    environment:
+      DATABASE_URL: postgresql+psycopg://ppc:ppc@db:5432/ppc
+      JWT_SECRET: dev-secret-change-me
+      APP_BASE_URL: http://localhost:8000
+    ports:
+      - "8000:8000"
+    depends_on:
+      - db
+volumes:
+  ppc_pgdata:

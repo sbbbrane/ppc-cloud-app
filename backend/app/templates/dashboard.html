@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row g-3 mb-3">
+  <div class="col-6 col-md-3"><div class="card"><div class="card-body"><div class="text-muted">Draft</div><div class="fs-4">{{ counts.draft }}</div></div></div></div>
+  <div class="col-6 col-md-3"><div class="card"><div class="card-body"><div class="text-muted">Released</div><div class="fs-4">{{ counts.released }}</div></div></div></div>
+  <div class="col-6 col-md-3"><div class="card"><div class="card-body"><div class="text-muted">In progress</div><div class="fs-4">{{ counts.in_progress }}</div></div></div></div>
+  <div class="col-6 col-md-3"><div class="card"><div class="card-body"><div class="text-muted">Completed</div><div class="fs-4">{{ counts.completed }}</div></div></div></div>
+</div>
+
+<div class="d-flex gap-2 flex-wrap mb-3">
+  <a class="btn btn-outline-primary" href="/products">Products</a>
+  <a class="btn btn-outline-primary" href="/bom/upload">BOM Upload</a>
+  <a class="btn btn-primary" href="/wo/new">New Work Order</a>
+  <a class="btn btn-outline-success" href="/update">Daily Update</a>
+  <a class="btn btn-outline-secondary" href="/masters">Masters</a>
+</div>
+
+<div class="card shadow-sm">
+  <div class="card-body">
+    <h5 class="mb-3">Recent Work Orders</h5>
+    <div class="table-responsive">
+      <table class="table table-sm align-middle">
+        <thead><tr><th>PO No</th><th>Contract</th><th>Product</th><th>Qty</th><th>Status</th><th>Created</th></tr></thead>
+        <tbody>
+          {% for wo in wos %}
+          <tr>
+            <td><a href="/wo/{{ wo.id }}">{{ wo.wo_no }}</a></td>
+            <td>{{ wo.contract_no }}</td>
+            <td>{{ wo.product.product_name }}</td>
+            <td>{{ wo.qty }}</td>
+            <td>{{ wo.status }}</td>
+            <td class="text-muted">{{ wo.created_at.strftime("%d-%m-%Y %H:%M") }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block content %}
+<h4 class="mb-3">BOM Import Result</h4>
+<div class="card shadow-sm mb-3">
+  <div class="card-body">
+    <div><b>Product:</b> {{ bom.product.product_name }}</div>
+    <div><b>File:</b> {{ bom.source_filename }}</div>
+  </div>
+</div>
+<div class="card shadow-sm">
+  <div class="card-body">
+    <h6>Sample BOM Lines (first 200)</h6>
+    <div class="table-responsive">
+      <table class="table table-sm align-middle">
+        <thead>
+          <tr><th>Part No</th><th>Description</th><th>Qty/Set</th><th>Cut</th><th>Bev</th><th>Bend</th><th>Roll</th><th>Drill</th><th>Mach</th><th>Fitup</th><th>Weld</th><th>Shot</th><th>Paint</th></tr>
+        </thead>
+        <tbody>
+        {% for ln in lines %}
+          <tr>
+            <td>{{ ln.part.part_no }}</td>
+            <td>{{ ln.part.part_name }}</td>
+            <td>{{ ln.qty_per_set }}</td>
+            <td>{{ ln.time_cut_min }}</td>
+            <td>{{ ln.time_bevel_min }}</td>
+            <td>{{ ln.time_bend_min }}</td>
+            <td>{{ ln.time_roll_min }}</td>
+            <td>{{ ln.time_drill_min }}</td>
+            <td>{{ ln.time_mach_min }}</td>
+            <td>{{ ln.time_fitup_min }}</td>
+            <td>{{ ln.time_weld_min }}</td>
+            <td>{{ ln.time_shot_min }}</td>
+            <td>{{ ln.time_paint_min }}</td>
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}

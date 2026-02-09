@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+<h4 class="mb-3">Masters (View)</h4>
+<div class="row g-3">
+  <div class="col-12 col-lg-6">
+    <div class="card shadow-sm"><div class="card-body">
+      <h6>Processes</h6>
+      <table class="table table-sm"><thead><tr><th>#</th><th>Code</th><th>Name</th></tr></thead>
+      <tbody>{% for p in processes %}<tr><td>{{ p.sequence_no }}</td><td>{{ p.code }}</td><td>{{ p.name }}</td></tr>{% endfor %}</tbody></table>
+    </div></div>
+  </div>
+  <div class="col-12 col-lg-6">
+    <div class="card shadow-sm"><div class="card-body">
+      <h6>Machines</h6>
+      <table class="table table-sm"><thead><tr><th>Name</th><th>Process</th><th>Count</th></tr></thead>
+      <tbody>{% for m in machines %}<tr><td>{{ m.name }}</td><td>{{ m.process_code }}</td><td>{{ m.machine_count }}</td></tr>{% endfor %}</tbody></table>
+      <h6 class="mt-4">Manpower</h6>
+      <table class="table table-sm"><thead><tr><th>Name</th><th>Process</th><th>Count</th></tr></thead>
+      <tbody>{% for m in manpower %}<tr><td>{{ m.name }}</td><td>{{ m.process_code }}</td><td>{{ m.people_count }}</td></tr>{% endfor %}</tbody></table>
+    </div></div>
+  </div>
+</div>
+{% endblock %}
